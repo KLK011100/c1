@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>untuk kamu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-a: #fdf5ef;
+    --bg-b: #fbe9e6;
+    --ink: #3a2c2c;
+    --ink-soft: #6b5654;
+    --rose: #e2577a;
+    --rose-deep: #c94063;
+    --rose-tint: #ffdfe6;
+    --gold: #e3a35c;
+    --warmth: 0;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html, body{
+    height: 100%;
+    margin: 0;
+  }
+
+  body{
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--ink);
+    background: linear-gradient(150deg, var(--bg-a), var(--bg-b));
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 24px;
+  }
+
+  /* warmth overlay grows softly as the confession progresses */
+  body::before{
+    content: "";
+    position: fixed;
+    inset: -10%;
+    background: radial-gradient(circle at 30% 20%, var(--rose-tint), transparent 60%),
+                radial-gradient(circle at 80% 85%, var(--gold), transparent 55%);
+    opacity: var(--warmth);
+    transition: opacity 900ms ease;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .heart-mark{
+    position: fixed;
+    top: 28px;
+    right: 32px;
+    width: 34px;
+    height: 34px;
+    opacity: .35;
+    z-index: 0;
+  }
+  .heart-mark path{ fill: var(--rose); }
+  @media (prefers-reduced-motion: no-preference){
+    .heart-mark{ animation: pulse 3.6s ease-in-out infinite; }
+  }
+  @keyframes pulse{
+    0%, 100%{ transform: scale(1); opacity: .3; }
+    50%{ transform: scale(1.12); opacity: .5; }
+  }
+
+  main.stage{
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 440px;
+    text-align: center;
+    transition: opacity 220ms ease, transform 220ms ease;
+  }
+
+  main.stage.leaving{
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  .eyebrow{
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin: 0 0 10px;
+  }
+
+  h1{
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(26px, 6vw, 34px);
+    line-height: 1.3;
+    margin: 0 0 28px;
+    letter-spacing: -0.01em;
+  }
+
+  p.line{
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(20px, 5vw, 25px);
+    line-height: 1.5;
+    margin: 0 0 34px;
+  }
+
+  .btn{
+    appearance: none;
+    border: none;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 14px 30px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+  }
+  .btn:focus-visible{
+    outline: 2px solid var(--rose-deep);
+    outline-offset: 3px;
+  }
+
+  .btn-primary{
+    background: var(--rose);
+    color: #fff;
+    box-shadow: 0 10px 24px -12px rgba(226, 87, 122, .65);
+  }
+  .btn-primary:hover{ transform: translateY(-1px); background: var(--rose-deep); }
+  .btn-primary:active{ transform: translateY(0); }
+
+  .btn-ghost{
+    background: transparent;
+    color: var(--rose-deep);
+    border: 1.5px solid var(--rose);
+  }
+  .btn-ghost:hover{ background: var(--rose-tint); }
+
+  .btn-big{
+    font-size: 17px;
+    padding: 17px 42px;
+  }
+
+  .choices{
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .hint{
+    margin-top: 18px;
+    min-height: 20px;
+    font-size: 14px;
+    color: var(--ink-soft);
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+  .hint.show{ opacity: 1; }
+
+  .heart-stage{
+    position: relative;
+    height: 150px;
+    margin-bottom: 6px;
+  }
+
+  .big-heart{
+    font-size: 68px;
+    color: var(--rose-deep);
+    display: inline-block;
+    transform: scale(0);
+    animation: pop-in 560ms cubic-bezier(.22, 1.4, .36, 1) forwards;
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .big-heart{ animation: pop-in 560ms cubic-bezier(.22, 1.4, .36, 1) forwards, beat 1.8s ease-in-out 560ms infinite; }
+  }
+  @keyframes pop-in{ to{ transform: scale(1); } }
+  @keyframes beat{
+    0%, 100%{ transform: scale(1); }
+    50%{ transform: scale(1.08); }
+  }
+
+  .heart-particle{
+    position: absolute;
+    bottom: 10px;
+    font-size: 18px;
+    color: var(--rose);
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .heart-particle{ animation: float-up 2.1s ease-in forwards; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .heart-particle{ display: none; }
+  }
+  @keyframes float-up{
+    0%{ opacity: 0; transform: translateY(0) scale(.5); }
+    15%{ opacity: .9; }
+    100%{ opacity: 0; transform: translateY(-130px) scale(1) rotate(10deg); }
+  }
+
+  .thanks{
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin-top: -14px;
+  }
+</style>
+</head>
+<body>
+
+  <svg class="heart-mark" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 21s-7.5-4.6-10.2-9.3C.2 8.6 1.6 5 5 4.3c2-.4 3.9.6 5 2.3 1.1-1.7 3-2.7 5-2.3 3.4.7 4.8 4.3 3.2 7.4C19.5 16.4 12 21 12 21z"/>
+  </svg>
+
+  <main class="stage" id="stage"></main>
+
+<script>
+(function(){
+  var stage = document.getElementById('stage');
+
+  var sentences = [
+    "Aku nyaman banget kalau lagi deket kamu.",
+    "Aku suka kalau kita ngobrol, soal apa aja.",
+    "Waktu kerasa cepat banget tiap kali sama kamu.",
+    "Kamu sering muncul di pikiranku, di saat-saat random."
+  ];
+
+  var WA_LINK = 'https://wa.me/6282321982264?text=' + encodeURIComponent('Hai, aku juga suka sama kamu! \uD83D\uDC97');
+
+  var totalSteps = 2 + sentences.length + 1; // start, opening, sentences..., final
+  var step = 0;
+
+  function setWarmth(s){
+    var w = Math.min(1, s / (totalSteps - 1));
+    document.documentElement.style.setProperty('--warmth', w.toFixed(2));
+  }
+
+  function goTo(next, builder){
+    stage.classList.add('leaving');
+    window.setTimeout(function(){
+      stage.innerHTML = '';
+      builder();
+      step = next;
+      setWarmth(step);
+      stage.classList.remove('leaving');
+    }, 200);
+  }
+
+  function el(tag, cls, html){
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html !== undefined) e.innerHTML = html;
+    return e;
+  }
+
+  function renderStart(){
+    var p = el('p', 'eyebrow', 'ada sesuatu buat kamu');
+    var h = el('h1', null, 'Boleh minta waktumu sebentar?');
+    var b = el('button', 'btn btn-primary btn-big', 'Klik ini');
+    b.addEventListener('click', function(){ goTo(1, renderOpening); });
+    stage.appendChild(p);
+    stage.appendChild(h);
+    stage.appendChild(b);
+  }
+
+  function renderOpening(){
+    var h = el('h1', null, 'Hai, ada sesuatu yang mau aku bilang&hellip;');
+    var b = el('button', 'btn btn-primary', 'Lanjut');
+    b.addEventListener('click', function(){ goTo(2, function(){ renderSentence(0); }); });
+    stage.appendChild(h);
+    stage.appendChild(b);
+  }
+
+  function renderSentence(i){
+    var p = el('p', 'line', sentences[i]);
+    var b = el('button', 'btn btn-primary', 'Lanjut');
+    b.addEventListener('click', function(){
+      if (i + 1 < sentences.length) {
+        goTo(2 + i + 1, function(){ renderSentence(i + 1); });
+      } else {
+        goTo(2 + sentences.length, renderFinal);
+      }
+    });
+    stage.appendChild(p);
+    stage.appendChild(b);
+  }
+
+  function renderFinal(){
+    var p = el('p', 'line', 'Aku suka sama kamu. Gimana?');
+    var row = el('div', 'choices');
+
+    var yes = el('button', 'btn btn-primary', 'Aku juga');
+    var no = el('button', 'btn btn-ghost', 'Belum bisa');
+    no.id = 'belumBisa';
+
+    row.appendChild(yes);
+    row.appendChild(no);
+
+    var hint = el('p', 'hint', '');
+
+    yes.addEventListener('click', function(){
+      goTo(totalSteps - 1, renderYes);
+      window.setTimeout(function(){
+        window.open(WA_LINK, '_blank');
+      }, 900);
+    });
+
+    setupDodge(no, hint);
+
+    stage.appendChild(p);
+    stage.appendChild(row);
+    stage.appendChild(hint);
+  }
+
+  function setupDodge(btn, hint){
+    var attempts = 0;
+
+    function evade(e){
+      if (e && e.cancelable) e.preventDefault();
+      attempts++;
+
+      var w = btn.offsetWidth || 120;
+      var h = btn.offsetHeight || 44;
+      var margin = 16;
+      var maxX = Math.max(margin, window.innerWidth - w - margin);
+      var maxY = Math.max(margin, window.innerHeight - h - margin);
+      var x = margin + Math.random() * (maxX - margin);
+      var y = margin + Math.random() * (maxY - margin);
+
+      btn.style.position = 'fixed';
+      btn.style.left = x + 'px';
+      btn.style.top = y + 'px';
+      btn.style.margin = '0';
+      btn.style.zIndex = '50';
+
+      if (attempts === 1){
+        hint.textContent = 'lho, kok tombolnya kabur? \uD83D\uDE04';
+        hint.classList.add('show');
+      } else if (attempts >= 4){
+        hint.textContent = 'udah, jawab "Aku juga" aja ya \uD83E\uDD79';
+      }
+      btn.blur();
+    }
+
+    btn.addEventListener('mouseenter', evade);
+    btn.addEventListener('touchstart', evade, { passive: false });
+    btn.addEventListener('pointerdown', evade);
+    btn.addEventListener('focus', evade);
+    btn.addEventListener('click', evade);
+    window.addEventListener('resize', function(){
+      if (attempts > 0) evade();
+    });
+  }
+
+  function renderYes(){
+    var burst = el('div', 'heart-stage');
+    var big = el('span', 'big-heart', '&#10084;');
+    burst.appendChild(big);
+
+    for (var i = 0; i < 12; i++){
+      var pt = el('span', 'heart-particle', '&#10084;');
+      pt.style.left = (10 + Math.random() * 80) + '%';
+      pt.style.animationDelay = (Math.random() * 0.7) + 's';
+      pt.style.fontSize = (14 + Math.random() * 12) + 'px';
+      burst.appendChild(pt);
+    }
+
+    var h = el('h1', null, 'Makasih ya, aku senang banget.');
+    var sub = el('p', 'thanks', 'lagi diarahkan ke WhatsApp&hellip;');
+    var wa = el('a', 'btn btn-primary', 'Chat di WhatsApp');
+    wa.href = WA_LINK;
+    wa.target = '_blank';
+    wa.rel = 'noopener';
+    wa.style.display = 'inline-block';
+    wa.style.marginTop = '6px';
+    wa.style.textDecoration = 'none';
+
+    stage.appendChild(burst);
+    stage.appendChild(h);
+    stage.appendChild(sub);
+    stage.appendChild(wa);
+  }
+
+  setWarmth(0);
+  renderStart();
+})();
+</script>
+</body>
+</html>
